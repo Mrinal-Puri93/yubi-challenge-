@@ -9,7 +9,7 @@ from app.services.llm.groq_provider import GroqProvider
 
 SUPPORTED_MODELS: dict[str, list[str]] = {
     "gemini": [
-        "gemini-2.5-flash",
+        "gemini-3.8-flash",
         "gemini-2.5-pro",
         "gemini-2.0-flash",
     ],
@@ -21,7 +21,7 @@ SUPPORTED_MODELS: dict[str, list[str]] = {
 }
 
 DEFAULT_MODELS: dict[str, str] = {
-    "gemini": "gemini-2.5-flash",
+    "gemini": "gemini-3.8-flash",
     "groq": "llama-3.3-70b-versatile",
 }
 

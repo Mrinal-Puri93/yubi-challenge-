@@ -79,7 +79,7 @@ def test_deployment_verification_script_runs_static_and_locust_checks() -> None:
     import subprocess
     import sys
 
-    root_dir = Path(__file__).resolve().parents[2]
+    root_dir = Path(__file__).resolve().parents[1]
     proc = subprocess.run(
         [
             sys.executable,

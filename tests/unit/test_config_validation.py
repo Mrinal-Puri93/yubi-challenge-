@@ -11,7 +11,7 @@ import app.main as main_module
 
 _VERIFY_SPEC = importlib.util.spec_from_file_location(
     "verify_deployment",
-    Path(__file__).resolve().parents[3] / "scripts" / "verify_deployment.py",
+    Path(__file__).resolve().parents[2] / "scripts" / "verify_deployment.py",
 )
 assert _VERIFY_SPEC is not None and _VERIFY_SPEC.loader is not None
 _verify_mod = importlib.util.module_from_spec(_VERIFY_SPEC)

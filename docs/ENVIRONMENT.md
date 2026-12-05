@@ -25,7 +25,7 @@ Root configuration lives in `.env` (templated from [`.env.example`](../.env.exam
 | **Voice / STT** | `AUDIO_STORAGE_DIR` | `storage/audio` | Local directory inside container/host for audio binaries |
 | | `MAX_AUDIO_FILE_SIZE_MB` | `50` | Maximum allowed upload size |
 | | `WHISPER_MODEL_SIZE`, `WHISPER_DEVICE`, `WHISPER_COMPUTE_TYPE` | `base`, `cpu`, `int8` | Faster-Whisper transcription configuration |
-| **LLM Simulation** | `GEMINI_API_KEY`, `GEMINI_DEFAULT_MODEL` | `""`, `gemini-2.5-flash` | Google Gemini API configuration |
+| **LLM Simulation** | `GEMINI_API_KEY`, `GEMINI_DEFAULT_MODEL` | `""`, `gemini-3.8-flash` | Google Gemini API configuration |
 | | `GROQ_API_KEY`, `GROQ_DEFAULT_MODEL` | `""`, `llama-3.3-70b-versatile` | Groq API configuration |
 | **RAG Policies** | `POLICY_STORAGE_DIR`, `EMBEDDING_MODEL_NAME`, `QDRANT_POLICY_COLLECTION` | `storage/policies`, `sentence-transformers/all-MiniLM-L6-v2`, `voiceguard_policies` | Policy ingestion & vector retrieval config |
 | **Celery & Retries** | `CELERY_TASK_ALWAYS_EAGER`, `USE_CELERY_QUEUE` | `true`, `false` (Docker sets `false`, `true`) | Switch between in-process eager mode and distributed Redis Celery queues |

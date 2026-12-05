@@ -12,9 +12,11 @@ import urllib.error
 import urllib.request
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-BACKEND_DIR = ROOT_DIR / "backend"
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
+SRC_DIR = ROOT_DIR / "src"
+BACKEND_DIR = ROOT_DIR
+VENV_DIR = ROOT_DIR / "backend"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 from alembic.config import Config as AlembicConfig
 from alembic.script import ScriptDirectory
@@ -36,7 +38,7 @@ def format_connectivity_error(service: str, target: str, exc: Exception) -> str:
 def _check_static_configs(settings: Settings) -> list[dict[str, str]]:
     checks: list[dict[str, str]] = []
 
-    venv_py = BACKEND_DIR / ".venv" / "Scripts" / "python.exe"
+    venv_py = VENV_DIR / ".venv" / "Scripts" / "python.exe"
     checks.append(
         {
             "check": "backend_environment",

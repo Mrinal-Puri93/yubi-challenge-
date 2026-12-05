@@ -7,7 +7,7 @@
 
 ## 1. Architecture & Implemented Scalability Controls
 
-1. **Separated Celery Worker Queues (`backend/app/workers/`)**:
+1. **Separated Celery Worker Queues (`src/app/workers/`)**:
    - `transcription` (`app.workers.transcription_tasks.transcribe_call_task`) — isolated Faster-Whisper CPU/GPU audio worker queue (`TRANSCRIPTION_WORKER_CONCURRENCY=4`).
    - `safety` (`app.workers.safety_tasks.evaluate_safety_task`) — isolated 3-layer safety evaluation queue (`SAFETY_WORKER_CONCURRENCY=8`).
    - `invariants` (`app.workers.invariant_tasks.verify_invariants_task`) — isolated deterministic JSON & multi-turn invariant verification queue (`INVARIANT_WORKER_CONCURRENCY=16`).

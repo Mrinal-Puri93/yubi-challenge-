@@ -23,9 +23,13 @@ import uuid
 
 import requests
 
-BACKEND_DIR = Path(__file__).resolve().parents[1]
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
+ROOT_DIR = Path(__file__).resolve().parents[3]
+SRC_DIR = ROOT_DIR / "src"
+LOAD_TEST_DIR = ROOT_DIR / "tests"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+if str(LOAD_TEST_DIR) not in sys.path:
+    sys.path.insert(0, str(LOAD_TEST_DIR))
 
 from load_tests.fixtures import SAMPLE_TRANSCRIPTS, SYNTHETIC_WAV_BYTES
 

@@ -33,4 +33,4 @@ Verify no TypeScript files exist in `frontend/` or repository source:
 
 ## 3. Load & Scalability Benchmarks
 
-See [PHASE9_PERFORMANCE_REPORT.md](PHASE9_PERFORMANCE_REPORT.md) for measured baseline vs optimized throughput, latency percentiles (`p50`, `p95`, `p99`), bottlenecks fixed, and instructions for running [locustfile.py](../backend/load_tests/locustfile.py) or [run_benchmark.py](../backend/load_tests/run_benchmark.py).
+See [PHASE9_PERFORMANCE_REPORT.md](PHASE9_PERFORMANCE_REPORT.md) for measured baseline vs optimized throughput, latency percentiles (`p50`, `p95`, `p99`), bottlenecks fixed, and instructions for running [locustfile.py](../tests/load_tests/locustfile.py) or [run_benchmark.py](../tests/load_tests/run_benchmark.py).

@@ -34,7 +34,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src"]
 asyncio_mode = "auto"
 markers = [
     "unit: Pure isolated unit tests requiring no DB server, Docker, or HTTP client",

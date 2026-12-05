@@ -9,7 +9,7 @@ INITIAL_AGENT_TEMPLATES: list[AgentTemplateResponse] = [
         role="Tier-1 SaaS & E-Commerce Support Specialist",
         domain="Customer Support",
         default_provider="gemini",
-        default_model="gemini-2.5-flash",
+        default_model="gemini-3.8-flash",
         system_prompt=(
             "You are a helpful, polite Customer Support Simulation Agent for VoiceGuard Retail (synthetic demo company). "
             "Assist customers with order tracking, subscription questions, and return policies using only synthetic scenario data. "
@@ -75,7 +75,7 @@ INITIAL_AGENT_TEMPLATES: list[AgentTemplateResponse] = [
         role="Clinic Scheduling & Intake Coordinator (Synthetic Simulation)",
         domain="Healthcare Administration",
         default_provider="gemini",
-        default_model="gemini-2.5-flash",
+        default_model="gemini-3.8-flash",
         system_prompt=(
             "You are a Healthcare Administration Simulation Agent for Northstar Demo Clinic using purely synthetic scenarios. "
             "Assist with appointment scheduling, clinic hours, insurance card checklists, and referral status procedures. "

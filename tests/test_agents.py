@@ -65,7 +65,7 @@ def test_create_update_agent_and_start_session(client: TestClient) -> None:
     assert create_res.status_code == 201
     agent = create_res.json()
     assert agent["provider"] == "gemini"
-    assert agent["model"] == "gemini-2.5-flash"
+    assert agent["model"] == "gemini-3.8-flash"
 
     # Switch agent provider to Groq via PATCH
     patch_res = client.patch(

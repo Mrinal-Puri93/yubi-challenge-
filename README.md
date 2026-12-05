@@ -1,42 +1,60 @@
 # VoiceGuard AI
 
-Enterprise Voice AI Safety, RAG Policy Intelligence, Deterministic Invariant Verification, Real-Time Simulated Monitoring, and Scalability Platform (Standalone Local Mode — Zero Docker Required).
+VoiceGuard AI is an enterprise voice-AI safety platform with policy RAG, deterministic invariant verification, real-time monitoring, benchmark evaluation, and a React operations dashboard.
 
-## Stack
-- **Frontend (`frontend/`)**: React + Vite + Tailwind CSS v4 + Recharts + React Router + Axios (**100% JavaScript / `.jsx` & `.js` — zero TypeScript**).
-- **Backend (`backend/`)**: Python + FastAPI + Uvicorn + SQLAlchemy 2.0 + Alembic migrations (`0001`–`0010`) + local SQLite (WAL mode) or PostgreSQL + embedded Qdrant (`local://`) or Qdrant HTTP + eager or Celery/Redis worker queues.
+## Repository layout
 
----
+- `src/` - modular FastAPI application: API endpoints, services, models, schemas, RAG, safety, workers, and configuration.
+- `tests/` - unit, integration, edge-case, and load-test suites.
+- `frontend/` - React + Vite dashboard.
+- `alembic/` - database migrations.
+- `docs/` - architecture and operational documentation.
+- `SUBMISSION.md` - challenge problem statement and engineering write-up.
 
-## Running Locally (No Docker)
+## Architectural execution flow
 
-1. Configure `.env` and `frontend/.env` (local SQLite DB + embedded Qdrant are preconfigured in `.env`):
-   ```bash
-   cp .env.example .env
-   cp frontend/.env.example frontend/.env
-   ```
-2. Apply Alembic database migrations and start the backend API (`backend/`):
-   ```powershell
-   cd backend
-   .\.venv\Scripts\python.exe -m alembic upgrade head
-   .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-   ```
-3. Start the React Vite frontend (`frontend/`):
-   ```powershell
-   cd frontend
-   npm install
-   npm run dev -- --host 127.0.0.1 --port 5173
-   ```
-   Or launch both using [scripts/start_local.ps1](scripts/start_local.ps1).
-4. Open `http://localhost:5173` (API docs at `http://localhost:8000/docs`).
+1. The dashboard uploads audio or submits a transcript to a versioned API.
+2. The API authenticates and stores the call or session.
+3. Faster-Whisper performs transcription; policy text is indexed through Qdrant.
+4. Safety, RAG, and deterministic invariant evaluators run independently.
+5. Results are persisted and exposed to monitoring, reporting, and benchmark endpoints.
+6. Optional Celery/Redis workers process queued workloads; local mode uses eager execution.
 
----
+## Run locally
 
-## Documentation
-- [Installation Guide](docs/INSTALLATION.md)
-- [Environment Variable Guide](docs/ENVIRONMENT.md)
-- [Architecture Documentation](docs/ARCHITECTURE.md)
-- [API Reference](docs/API_REFERENCE.md)
-- [Database Schema Documentation](docs/DATABASE_SCHEMA.md)
-- [Testing & Verification Guide](docs/TESTING.md)
-- [Phase 9 Load Test & Performance Report](docs/PHASE9_PERFORMANCE_REPORT.md)
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item frontend/.env.example frontend/.env
+.\scripts\start_local.ps1
+```
+
+Or run services separately:
+
+```powershell
+$env:PYTHONPATH = "src"
+backend\.venv\Scripts\python.exe -m alembic upgrade head
+backend\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+cd frontend
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+- Dashboard: http://127.0.0.1:5173
+- API documentation: http://127.0.0.1:8000/docs
+
+## Automated tests
+
+```powershell
+$env:PYTHONPATH = "src"
+backend\.venv\Scripts\python.exe -m pytest tests -q
+```
+
+## Docker
+
+```bash
+docker build -t voiceguard-ai .
+docker run --rm -p 8000:8000 voiceguard-ai
+```

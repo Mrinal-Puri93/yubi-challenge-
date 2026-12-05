@@ -4,13 +4,13 @@
 #>
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$BackendDir = Join-Path $RepoRoot "backend"
 $FrontendDir = Join-Path $RepoRoot "frontend"
-$VenvPython = Join-Path $BackendDir ".venv\Scripts\python.exe"
+$VenvPython = Join-Path $RepoRoot "backend\.venv\Scripts\python.exe"
 
 Write-Host "Running local database migrations (alembic upgrade head)..." -ForegroundColor Cyan
-Push-Location $BackendDir
+Push-Location $RepoRoot
 try {
+    $env:PYTHONPATH = Join-Path $RepoRoot "src"
     & $VenvPython -m alembic upgrade head
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } finally {
@@ -18,9 +18,10 @@ try {
 }
 
 Write-Host "Starting VoiceGuard AI Backend on http://127.0.0.1:8000 ..." -ForegroundColor Green
+$env:PYTHONPATH = Join-Path $RepoRoot "src"
 $backendProc = Start-Process -FilePath $VenvPython `
     -ArgumentList "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000" `
-    -WorkingDirectory $BackendDir -PassThru
+    -WorkingDirectory $RepoRoot -PassThru
 
 Write-Host "Starting VoiceGuard AI Frontend on http://127.0.0.1:5173 ..." -ForegroundColor Green
 $frontendProc = Start-Process -FilePath "cmd.exe" `

@@ -9,9 +9,9 @@ from urllib.parse import quote
 from pydantic import AliasChoices, Field, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# Resolve project root `.env` (parent of `backend/`) as fallback after `backend/.env`.
-BACKEND_DIR = Path(__file__).resolve().parents[2]
-ROOT_DIR = BACKEND_DIR.parent
+# Resolve the project-level environment file.
+ROOT_DIR = Path(__file__).resolve().parents[3]
+BACKEND_DIR = ROOT_DIR
 
 # Ephemeral fallback secret used ONLY in local single-process development/test runs
 # when JWT_SECRET_KEY is not set via environment variables or .env.
@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     """Centralized application configuration."""
 
     model_config = SettingsConfigDict(
-        env_file=(str(ROOT_DIR / ".env"), str(BACKEND_DIR / ".env")),
+        env_file=str(ROOT_DIR / ".env"),
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
@@ -85,7 +85,7 @@ class Settings(BaseSettings):
 
     # LLM Providers (read from environment; never hardcoded)
     gemini_api_key: str = ""
-    gemini_default_model: str = "gemini-2.5-flash"
+    gemini_default_model: str = "gemini-3.8-flash"
     groq_api_key: str = ""
     groq_default_model: str = "llama-3.3-70b-versatile"
     llm_request_timeout_seconds: float = 30.0
