@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: #030407;
+    color: #f1f5f9;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #06080f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.4);
+  }
+}
+
+/* Ambient cybersecurity grid + subtle radial glow */
+.vg-bg-canvas {
+  background-color: #030407;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(139, 92, 246, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 85% 10%, rgba(6, 182, 212, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(16, 185, 129, 0.07), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.vg-glass {
+  background: linear-gradient(155deg, rgba(17, 22, 34, 0.78) 0%, rgba(9, 12, 20, 0.86) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 10px 35px -10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.vg-glass-hover {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.vg-glass-hover:hover {
+  transform: scale(1.015) translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.28);
+  box-shadow:
+    0 18px 42px -12px rgba(0, 0, 0, 0.85),
+    0 0 24px -8px rgba(34, 211, 238, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
