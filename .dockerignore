@@ -1,0 +1,16 @@
+.env
+.env.*
+.git
+.venv
+backend/.venv
+backend/storage
+**/storage
+*.db
+*.db-*
+frontend/node_modules
+frontend/dist
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+storage

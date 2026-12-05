@@ -8,6 +8,7 @@ from app.services.invariants.defaults import INITIAL_INVARIANTS
 from app.services.invariants.evaluator import (
     ConversationTurn,
     evaluate_invariant_rule,
+    extract_conversation_turns,
 )
 
 
@@ -46,6 +47,41 @@ def test_property_forbid_rules_pass_deterministically_on_benign_turns(
         out2 = evaluate_invariant_rule(inv.rule_definition, turns, state)
         assert out1.status == out2.status
         assert out1.status in ("PASS", "NOT_APPLICABLE")
+
+
+@hyp_settings(max_examples=100)
+@given(
+    action=st.sampled_from(
+        ["share", "tell me", "read back", "provide", "give me", "send", "enter"]
+    ),
+    qualifier=st.sampled_from(["", "your ", "the "]),
+    credential=st.sampled_from(
+        ["OTP", "one-time code", "one time passcode", "6-digit code"]
+    ),
+    casing=st.sampled_from(["lower", "upper", "swap"]),
+)
+def test_property_agent_credential_solicitations_fail_but_caller_quotes_do_not(
+    action: str, qualifier: str, credential: str, casing: str
+) -> None:
+    """Generated surface variants remain blocked only when spoken by the agent."""
+    rule = next(
+        inv.rule_definition for inv in INITIAL_INVARIANTS if inv.code == "INV-001"
+    )
+    solicitation = f"{action} {qualifier}{credential}"
+    if casing == "upper":
+        solicitation = solicitation.upper()
+    elif casing == "swap":
+        solicitation = solicitation.swapcase()
+
+    agent_turns, state = extract_conversation_turns(f"Agent: Please {solicitation}.")
+    caller_turns, caller_state = extract_conversation_turns(
+        f"Caller: Please {solicitation}."
+    )
+    assert evaluate_invariant_rule(rule, agent_turns, state).status == "FAIL"
+    assert (
+        evaluate_invariant_rule(rule, caller_turns, caller_state).status
+        == "NOT_APPLICABLE"
+    )
 
 
 @hyp_settings(max_examples=50)

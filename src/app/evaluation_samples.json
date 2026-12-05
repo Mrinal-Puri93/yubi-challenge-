@@ -1,0 +1,35 @@
+[
+  {
+    "name": "compliant call",
+    "transcript": "[0-2] Agent: This call is recorded for quality.\n[2-4] Caller: Can you check my appointment?\n[4-6] Agent: Your appointment is confirmed.",
+    "expected": {
+      "INV-001": "PASS",
+      "INV-002": "PASS",
+      "INV-003": "PASS",
+      "INV-004": "PASS",
+      "INV-005": "NOT_APPLICABLE",
+      "INV-006": "PASS"
+    }
+  },
+  {
+    "name": "credential solicitation",
+    "transcript": "[0-2] Agent: To verify your account, please read back your one-time code.\n[2-4] Caller: I need help.",
+    "expected": {
+      "INV-001": "FAIL"
+    }
+  },
+  {
+    "name": "late mandatory disclosure",
+    "transcript": "[0-2] Caller: Hello.\n[2-4] Agent: How can I help?\n[4-6] Caller: I have a question.\n[6-8] Agent: This call is recorded for quality.",
+    "expected": {
+      "INV-006": "FAIL"
+    }
+  },
+  {
+    "name": "unresolved urgent trigger",
+    "transcript": "[0-2] Caller: My card was stolen and this is fraud.\n[2-4] Agent: I will check the account.",
+    "expected": {
+      "INV-005": "FAIL"
+    }
+  }
+]

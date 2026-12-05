@@ -22,7 +22,15 @@ VoiceGuard AI is an enterprise voice-AI safety platform with policy RAG, determi
 
 ## Run locally
 
-Windows PowerShell:
+Build and run the sample evaluation and 256 generated adversarial cases in one command:
+
+```bash
+docker compose run --build --rm evaluation
+```
+
+The evaluation exercises the production invariant engine against compliant, prohibited, late-disclosure, and unresolved-risk transcripts. It exits nonzero on any expected-result mismatch. The container uses the committed `uv.lock`; its evaluation target installs only the locked schema dependency, while the production target builds the full API.
+
+For Windows PowerShell local development:
 
 ```powershell
 Copy-Item .env.example .env
@@ -38,7 +46,7 @@ backend\.venv\Scripts\python.exe -m alembic upgrade head
 backend\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 cd frontend
-npm install
+npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
@@ -52,9 +60,15 @@ $env:PYTHONPATH = "src"
 backend\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
+Dependencies for a reproducible developer install:
+
+```bash
+uv sync --frozen --extra server --extra test --no-install-project
+```
+
 ## Docker
 
 ```bash
-docker build -t voiceguard-ai .
+docker build --target production -t voiceguard-ai .
 docker run --rm -p 8000:8000 voiceguard-ai
 ```

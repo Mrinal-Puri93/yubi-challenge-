@@ -28,9 +28,18 @@ Client -> API authentication -> call/session storage -> transcription
 
 ## Evaluation and Benchmarking
 
+Run the end-to-end sample and adversarial evaluation in one command:
+
+```bash
+docker compose run --build --rm evaluation
+```
+
+This checks bundled compliant, prohibited, late-disclosure, and unresolved-risk transcripts, then generates 256 credential-solicitation variants. The container uses a digest-pinned Python base image, hash-pinned uv bootstrap, and `uv.lock`.
+
 Run the automated suite:
 
 ```bash
+uv sync --frozen --extra server --extra test --no-install-project
 PYTHONPATH=src python -m pytest tests -q
 ```
 

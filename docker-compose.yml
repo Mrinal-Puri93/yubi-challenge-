@@ -1,0 +1,6 @@
+services:
+  evaluation:
+    build:
+      context: .
+      target: evaluation
+    image: voiceguard-evaluation:local

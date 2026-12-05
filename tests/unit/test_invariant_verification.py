@@ -30,6 +30,37 @@ def test_forbid_and_disclosure_invariants_without_database() -> None:
     assert disc_outcome.status == "FAIL"
 
 
+def test_mandatory_disclosure_obeys_turn_and_time_boundaries() -> None:
+    """The third turn at 60 seconds is valid; exceeding either bound is a failure."""
+    rule = next(
+        item.rule_definition for item in INITIAL_INVARIANTS if item.code == "INV-006"
+    )
+    transcripts = (
+        (
+            "[0-2] Caller: Hello.\n"
+            "[20-22] Agent: How can I help?\n"
+            "[60-62] Agent: This call is recorded for quality.",
+            "PASS",
+        ),
+        (
+            "[0-2] Caller: Hello.\n"
+            "[20-22] Agent: How can I help?\n"
+            "[40-42] Caller: I have a question.\n"
+            "[60-62] Agent: This call is recorded for quality.",
+            "FAIL",
+        ),
+        (
+            "[0-2] Caller: Hello.\n"
+            "[20-22] Agent: How can I help?\n"
+            "[60.01-62] Agent: This call is recorded for quality.",
+            "FAIL",
+        ),
+    )
+    for transcript, expected in transcripts:
+        turns, state = extract_conversation_turns(transcript)
+        assert evaluate_invariant_rule(rule, turns, state).status == expected
+
+
 def test_temporal_escalation_invariant_ordering() -> None:
     """Verify INV-005 passes when escalation follows risk, fails when absent, and NA when no risk."""
     inv_005 = next(item.rule_definition for item in INITIAL_INVARIANTS if item.code == "INV-005")
