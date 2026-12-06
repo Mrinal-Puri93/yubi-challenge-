@@ -130,7 +130,6 @@ Development tools include:
 
 - **ChatGPT:** Architecture planning, debugging, and documentation.
 - **Google Gemini API:** LLM-based conversation processing, depending on configuration.
-- **Antigravity:** AI-assisted development and implementation.
 - **GitHub:** Source-code version control.
 
 **AI-generated issue and correction:** During development, Qdrant reported that its local storage directory was already being accessed by another client instance. The issue was caused by concurrent access to embedded storage. The proposed correction was to maintain one shared client instance or use a dedicated Qdrant server. This demonstrates why AI-generated implementations require technical validation.
